@@ -1,0 +1,415 @@
+{
+  "baseline/nginx_1.30.6-alpine": {
+    "image": "sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311",
+    "os": {
+      "Family": "alpine",
+      "Name": "3.24.4"
+    },
+    "severity": {
+      "HIGH": 19,
+      "MEDIUM": 28,
+      "LOW": 13,
+      "CRITICAL": 4
+    },
+    "priority": [
+      [
+        "CVE-2026-140044",
+        "busybox",
+        "1.37.0-r31",
+        "1.37.0-r32"
+      ],
+      [
+        "CVE-2026-140044",
+        "busybox-binsh",
+        "1.37.0-r31",
+        "1.37.0-r32"
+      ],
+      [
+        "CVE-2026-107494",
+        "libcrypto3",
+        "3.5.9-r0",
+        "3.5.10-r0"
+      ],
+      [
+        "CVE-2026-124709",
+        "libcrypto3",
+        "3.5.9-r0",
+        "3.5.9-r2"
+      ],
+      [
+        "CVE-2026-107494",
+        "libssl3",
+        "3.5.9-r0",
+        "3.5.10-r0"
+      ],
+      [
+        "CVE-2026-124709",
+        "libssl3",
+        "3.5.9-r0",
+        "3.5.9-r2"
+      ],
+      [
+        "CVE-2026-11979",
+        "libxml2",
+        "2.13.9-r2",
+        "2.13.9-r5"
+      ],
+      [
+        "CVE-2026-86138",
+        "libxml2",
+        "2.13.9-r2",
+        "2.13.9-r4"
+      ],
+      [
+        "CVE-2026-86139",
+        "libxml2",
+        "2.13.9-r2",
+        "2.13.9-r4"
+      ],
+      [
+        "CVE-2026-86140",
+        "libxml2",
+        "2.13.9-r2",
+        "2.13.9-r4"
+      ],
+      [
+        "CVE-2026-86142",
+        "libxml2",
+        "2.13.9-r2",
+        "2.13.9-r4"
+      ],
+      [
+        "CVE-2026-86143",
+        "libxml2",
+        "2.13.9-r2",
+        "2.13.9-r4"
+      ],
+      [
+        "CVE-2026-86144",
+        "libxml2",
+        "2.13.9-r2",
+        "2.13.9-r3"
+      ],
+      [
+        "CVE-2026-125350",
+        "libxslt",
+        "1.1.43-r3",
+        "1.1.43-r4"
+      ],
+      [
+        "CVE-2026-87636",
+        "libxslt",
+        "1.1.43-r3",
+        "1.1.43-r4"
+      ],
+      [
+        "CVE-2026-9947",
+        "libxslt",
+        "1.1.43-r3",
+        "1.1.43-r4"
+      ],
+      [
+        "CVE-2026-113425",
+        "nginx",
+        "1.30.6-r1",
+        "1.30.7-r0"
+      ],
+      [
+        "CVE-2026-121810",
+        "nginx",
+        "1.30.6-r1",
+        "1.30.7-r0"
+      ],
+      [
+        "CVE-2026-123007",
+        "nginx",
+        "1.30.6-r1",
+        "1.30.7-r0"
+      ],
+      [
+        "CVE-2026-123633",
+        "nginx",
+        "1.30.6-r1",
+        "1.30.7-r0"
+      ],
+      [
+        "CVE-2026-118899",
+        "nginx",
+        "1.30.6-r1",
+        "1.30.7-r0"
+      ],
+      [
+        "CVE-2026-123634",
+        "nginx",
+        "1.30.6-r1",
+        "1.30.7-r0"
+      ],
+      [
+        "CVE-2026-140044",
+        "ssl_client",
+        "1.37.0-r31",
+        "1.37.0-r32"
+      ]
+    ]
+  },
+  "baseline/quay.io_keycloak_keycloak_26.8.2": {
+    "image": "sha256:3879c623248408de29a5303178b5816c77e8dfef3890c361f8c0bbeaa979ba3b",
+    "os": {
+      "Family": "redhat",
+      "Name": "9.8"
+    },
+    "severity": {
+      "MEDIUM": 59,
+      "HIGH": 12,
+      "LOW": 34,
+      "CRITICAL": 1
+    },
+    "priority": [
+      [
+        "CVE-2026-136270",
+        "glibc",
+        "2.34-283.el9_8",
+        "2.34-290.el9_9.2"
+      ],
+      [
+        "CVE-2026-136270",
+        "glibc-common",
+        "2.34-283.el9_8",
+        "2.34-290.el9_9.2"
+      ],
+      [
+        "CVE-2026-136270",
+        "glibc-langpack-en",
+        "2.34-283.el9_8",
+        "2.34-290.el9_9.2"
+      ],
+      [
+        "CVE-2026-114938",
+        "java-21-openjdk-headless",
+        "1:21.0.13.0.9-1.2.el9",
+        "1:21.0.13.1.2-1.2.el9"
+      ],
+      [
+        "CVE-2026-114939",
+        "java-21-openjdk-headless",
+        "1:21.0.13.0.9-1.2.el9",
+        "1:21.0.13.1.2-1.2.el9"
+      ],
+      [
+        "CVE-2026-114940",
+        "java-21-openjdk-headless",
+        "1:21.0.13.0.9-1.2.el9",
+        "1:21.0.13.1.2-1.2.el9"
+      ],
+      [
+        "CVE-2026-114941",
+        "java-21-openjdk-headless",
+        "1:21.0.13.0.9-1.2.el9",
+        "1:21.0.13.1.2-1.2.el9"
+      ],
+      [
+        "CVE-2026-114942",
+        "java-21-openjdk-headless",
+        "1:21.0.13.0.9-1.2.el9",
+        "1:21.0.13.1.2-1.2.el9"
+      ],
+      [
+        "CVE-2026-91403",
+        "java-21-openjdk-headless",
+        "1:21.0.13.0.9-1.2.el9",
+        ""
+      ],
+      [
+        "CVE-2026-119373",
+        "sqlite-libs",
+        "3.34.1-11.el9_8",
+        "3.34.1-12.el9_9"
+      ],
+      [
+        "CVE-2026-119379",
+        "sqlite-libs",
+        "3.34.1-11.el9_8",
+        "3.34.1-12.el9_9"
+      ],
+      [
+        "CVE-2026-119586",
+        "sqlite-libs",
+        "3.34.1-11.el9_8",
+        "3.34.1-12.el9_9"
+      ],
+      [
+        "CVE-2026-102554",
+        "com.google.guava:guava",
+        "33.6.0-jre",
+        "33.7.2-android"
+      ]
+    ]
+  },
+  "baseline/redis_7-alpine": {
+    "image": "sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b",
+    "os": {
+      "Family": "alpine",
+      "Name": "3.21.10",
+      "EOSL": true
+    },
+    "severity": {
+      "HIGH": 3,
+      "MEDIUM": 1
+    },
+    "priority": [
+      [
+        "CVE-2026-140044",
+        "busybox",
+        "1.37.0-r14",
+        "1.37.0-r15"
+      ],
+      [
+        "CVE-2026-140044",
+        "busybox-binsh",
+        "1.37.0-r14",
+        "1.37.0-r15"
+      ],
+      [
+        "CVE-2026-140044",
+        "ssl_client",
+        "1.37.0-r14",
+        "1.37.0-r15"
+      ]
+    ]
+  },
+  "new/nginx_1.30.9-alpine": {
+    "image": "sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+    "os": {
+      "Family": "alpine",
+      "Name": "3.24.4"
+    },
+    "severity": {
+      "HIGH": 3,
+      "MEDIUM": 1
+    },
+    "priority": [
+      [
+        "CVE-2026-140044",
+        "busybox",
+        "1.37.0-r31",
+        "1.37.0-r32"
+      ],
+      [
+        "CVE-2026-140044",
+        "busybox-binsh",
+        "1.37.0-r31",
+        "1.37.0-r32"
+      ],
+      [
+        "CVE-2026-140044",
+        "ssl_client",
+        "1.37.0-r31",
+        "1.37.0-r32"
+      ]
+    ]
+  },
+  "new/quay.io_keycloak_keycloak_26.8.2": {
+    "image": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+    "os": {
+      "Family": "redhat",
+      "Name": "9.9"
+    },
+    "severity": {
+      "MEDIUM": 30,
+      "LOW": 33,
+      "HIGH": 2
+    },
+    "priority": [
+      [
+        "CVE-2026-91403",
+        "java-21-openjdk-headless",
+        "1:21.0.13.1.2-1.2.el9",
+        ""
+      ],
+      [
+        "CVE-2026-102554",
+        "com.google.guava:guava",
+        "33.6.0-jre",
+        "33.7.2-android"
+      ]
+    ]
+  },
+  "new/redis_7.4.12-alpine": {
+    "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "os": {
+      "Family": "alpine",
+      "Name": "3.22.8"
+    },
+    "severity": {
+      "HIGH": 7,
+      "MEDIUM": 11,
+      "LOW": 10
+    },
+    "priority": [
+      [
+        "CVE-2026-140044",
+        "busybox",
+        "1.37.0-r20",
+        "1.37.0-r21"
+      ],
+      [
+        "CVE-2026-140044",
+        "busybox-binsh",
+        "1.37.0-r20",
+        "1.37.0-r21"
+      ],
+      [
+        "CVE-2026-107494",
+        "libcrypto3",
+        "3.5.9-r0",
+        "3.5.10-r0"
+      ],
+      [
+        "CVE-2026-124709",
+        "libcrypto3",
+        "3.5.9-r0",
+        "3.5.9-r2"
+      ],
+      [
+        "CVE-2026-107494",
+        "libssl3",
+        "3.5.9-r0",
+        "3.5.10-r0"
+      ],
+      [
+        "CVE-2026-124709",
+        "libssl3",
+        "3.5.9-r0",
+        "3.5.9-r2"
+      ],
+      [
+        "CVE-2026-140044",
+        "ssl_client",
+        "1.37.0-r20",
+        "1.37.0-r21"
+      ]
+    ]
+  },
+  "active/esep-showcase-edge:local": {
+    "image": "sha256:f20564271052a1cd65eb095e381b97b4289ee7f1c5ee0b9d4bf1e5e1fc0d573b",
+    "os": {
+      "Family": "alpine",
+      "Name": "3.24.4"
+    },
+    "severity": {
+      "MEDIUM": 1
+    },
+    "priority": []
+  },
+  "active/esep-showcase-redis:local": {
+    "image": "sha256:e6f15a9c7724d98a348f305036a9bafb1cc567f531f337c822060bdb7672b073",
+    "os": {
+      "Family": "alpine",
+      "Name": "3.22.8"
+    },
+    "severity": {
+      "MEDIUM": 1
+    },
+    "priority": []
+  }
+}

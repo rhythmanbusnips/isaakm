@@ -1,0 +1,10 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev
+
+esep:
+  security:
+    jwt:
+      # dev only; in any real environment pass JWT_SECRET (at least 32 random bytes)
+      secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}

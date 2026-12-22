@@ -1,0 +1,66 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+Sort  (cost=16.58..16.59 rows=2 width=45) (actual time=0.102..0.103 rows=2 loops=1)
+  Sort Key: e.id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=11
+  ->  Nested Loop Left Join  (cost=0.42..16.57 rows=2 width=45) (actual time=0.058..0.059 rows=2 loops=1)
+        Buffers: shared hit=8
+        ->  Index Scan using uq_transactions_created_by_idempotency_key on transactions t  (cost=0.27..8.29 rows=1 width=18) (actual time=0.047..0.047 rows=1 loops=1)
+              Index Cond: ((created_by = 2) AND ((idempotency_key)::text = 'demo-v1-send-0'::text))
+              Buffers: shared hit=6
+        ->  Index Scan using ix_ledger_entries_transaction_id on ledger_entries e  (cost=0.15..8.26 rows=2 width=35) (actual time=0.007..0.008 rows=2 loops=1)
+              Index Cond: (transaction_id = t.id)
+              Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=196
+Planning Time: 1.085 ms
+Execution Time: 0.154 ms
+Limit  (cost=46.91..46.94 rows=10 width=63) (actual time=1.126..1.132 rows=5 loops=1)
+  Buffers: shared hit=30
+  ->  Sort  (cost=46.91..46.94 rows=10 width=63) (actual time=1.125..1.130 rows=5 loops=1)
+        Sort Key: e.created_at DESC, e.id DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=30
+        ->  Nested Loop  (cost=29.04..46.75 rows=10 width=63) (actual time=0.569..0.802 rows=5 loops=1)
+              Buffers: shared hit=27
+              ->  Seq Scan on accounts a  (cost=0.00..1.28 rows=1 width=12) (actual time=0.026..0.028 rows=1 loops=1)
+                    Filter: ((id = 4) AND (user_id = 2))
+                    Rows Removed by Filter: 18
+                    Buffers: shared hit=1
+              ->  Hash Right Join  (cost=29.04..45.36 rows=10 width=59) (actual time=0.540..0.771 rows=5 loops=1)
+                    Hash Cond: (c.transaction_id = e.transaction_id)
+                    Join Filter: (c.id <> e.id)
+                    Rows Removed by Join Filter: 5
+                    Buffers: shared hit=26
+                    ->  Seq Scan on ledger_entries c  (cost=0.00..14.20 rows=320 width=24) (actual time=0.008..0.199 rows=320 loops=1)
+                          Buffers: shared hit=11
+                    ->  Hash  (cost=28.97..28.97 rows=5 width=51) (actual time=0.493..0.498 rows=5 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=15
+                          ->  Hash Join  (cost=14.32..28.97 rows=5 width=51) (actual time=0.192..0.490 rows=5 loops=1)
+                                Hash Cond: (t.id = e.transaction_id)
+                                Buffers: shared hit=15
+                                ->  Seq Scan on transactions t  (cost=0.00..13.60 rows=160 width=16) (actual time=0.024..0.304 rows=160 loops=1)
+                                      Buffers: shared hit=12
+                                ->  Hash  (cost=14.26..14.26 rows=5 width=43) (actual time=0.153..0.155 rows=5 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=3
+                                      ->  Bitmap Heap Scan on ledger_entries e  (cost=4.31..14.26 rows=5 width=43) (actual time=0.033..0.035 rows=5 loops=1)
+                                            Recheck Cond: (account_id = 4)
+                                            Heap Blocks: exact=1
+                                            Buffers: shared hit=3
+                                            ->  Bitmap Index Scan on ix_ledger_entries_account_id  (cost=0.00..4.31 rows=5 width=0) (actual time=0.028..0.028 rows=5 loops=1)
+                                                  Index Cond: (account_id = 4)
+                                                  Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=112
+Planning Time: 2.152 ms
+Execution Time: 1.361 ms
+Limit  (cost=0.12..5.03 rows=1 width=27) (actual time=0.008..0.009 rows=0 loops=1)
+  Buffers: shared hit=1
+  ->  Index Scan using ix_outbox_events_unpublished on outbox_events  (cost=0.12..5.03 rows=1 width=27) (actual time=0.008..0.008 rows=0 loops=1)
+        Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=65
+Planning Time: 1.075 ms
+Execution Time: 0.018 ms

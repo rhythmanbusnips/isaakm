@@ -1,0 +1,1007 @@
+{
+  "info": {
+    "name": "ESEP · изолированная платформа",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Используйте только синтетический localhost. Значения userToken, peerToken, adminToken задайте локально в приватном окружении. Применяйте только access tokens из разрешённого потока Code + PKCE. Коллекция не содержит секретов. При таймауте сначала запросите состояние по ключу. Не меняйте ключ и тело до проверки результата."
+  },
+  "item": [
+    {
+      "name": "01 · Профиль и счета",
+      "item": [
+        {
+          "name": "Мой профиль",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))",
+                  "pm.collectionVariables.set('version', pm.response.json().version)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Изменить отображаемое имя",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"displayName\":\"Demo\",\"version\":{{version}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))",
+                  "pm.collectionVariables.set('version', pm.response.json().version)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Счета отправителя",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/accounts",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))",
+                  "const a = pm.response.json().find(a => a.status==='ACTIVE' && a.currency===pm.variables.get('currency'))",
+                  "pm.test('Active account and exact balance', () => pm.expect(a.balance).to.be.a('string'))",
+                  "if (a) pm.collectionVariables.set('fromId',String(a.id))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Счета получателя",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/accounts",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{peerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))",
+                  "const a = pm.response.json().find(a => a.status==='ACTIVE' && a.currency===pm.variables.get('currency'))",
+                  "pm.test('Active account and exact balance', () => pm.expect(a.balance).to.be.a('string'))",
+                  "if (a) pm.collectionVariables.set('toId',String(a.id))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Карточка счёта",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/accounts/{{fromId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 · Деньги и проверка повторов",
+      "item": [
+        {
+          "name": "Пополнение оператором",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/deposits",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{depositKey}}"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountId\":{{fromId}},\"amount\":\"{{fund}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('depositKey')) pm.collectionVariables.set('depositKey', pm.variables.replaceIn('{{$guid}}'))"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Перевод",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/transfers",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{transferKey}}"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccountId\":{{fromId}},\"toAccountId\":{{toId}},\"amount\":\"{{amount}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('transferKey')) pm.collectionVariables.set('transferKey', pm.variables.replaceIn('{{$guid}}'))"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]))",
+                  "const t = pm.response.json()",
+                  "pm.test('Double entry', () => { pm.expect(t.entries).to.have.length(2); pm.expect(t.entries.map(e=>e.direction).sort()).to.eql(['CREDIT','DEBIT']); pm.expect(t.entries[0].amount).to.be.a('string').and.eql(t.entries[1].amount) })",
+                  "pm.collectionVariables.set('txId',String(t.id))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Состояние после потери ответа",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/transactions/by-key",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{transferKey}}"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('transferKey')) pm.collectionVariables.set('transferKey', pm.variables.replaceIn('{{$guid}}'))"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]))",
+                  "if (pm.response.code===200) pm.collectionVariables.set('txId',String(pm.response.json().id))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Повтор с тем же ключом",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/transfers",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{transferKey}}"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccountId\":{{fromId}},\"toAccountId\":{{toId}},\"amount\":\"{{amount}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('transferKey')) pm.collectionVariables.set('transferKey', pm.variables.replaceIn('{{$guid}}'))"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))",
+                  "pm.test('Original result', () => { pm.expect(pm.response.headers.get('Idempotent-Replayed')).to.eql('true'); pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('txId')) })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Другая сумма при исходной 0.0001",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/transfers",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{transferKey}}"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccountId\":{{fromId}},\"toAccountId\":{{toId}},\"amount\":\"0.0002\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('transferKey')) pm.collectionVariables.set('transferKey', pm.variables.replaceIn('{{$guid}}'))"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([422]))",
+                  "pm.test('Key conflict', () => pm.expect(pm.response.json().code).to.eql('IDEMPOTENCY_KEY_REUSED'))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Видимость ключа получателю",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/transactions/by-key",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{transferKey}}"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{peerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('transferKey')) pm.collectionVariables.set('transferKey', pm.variables.replaceIn('{{$guid}}'))"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([204]))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Две проводки",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/transactions/{{txId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "История отправителя",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/transactions?accountId={{fromId}}&page=0&size=20&zone=Asia/Almaty",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 · Уведомления и аналитика после обработки Kafka",
+      "item": [
+        {
+          "name": "Уведомления",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications?limit=5",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))",
+                  "const n = pm.response.json()[0]; if(n) pm.collectionVariables.set('noticeId',String(n.id))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Непрочитанные",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications/unread-count",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Прочитать",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/notifications/{{noticeId}}/read",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "spending",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/analytics/spending?currency={{currency}}&zone=Asia/Almaty",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "top-transactions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/analytics/top-transactions?currency={{currency}}&zone=Asia/Almaty",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "moving-average",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/analytics/moving-average?currency={{currency}}&zone=Asia/Almaty",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "monthly-comparison",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/analytics/monthly-comparison?currency={{currency}}&zone=Asia/Almaty",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 · Дополнительно, открыть и закрыть пустой EUR",
+      "item": [
+        {
+          "name": "Открыть EUR",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/accounts",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"currency\":\"EUR\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([201]))",
+                  "if (pm.response.code===201) pm.collectionVariables.set('emptyId', String(pm.response.json().id))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Закрыть только новый пустой счёт",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/accounts/{{emptyId}}/close",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP', () => pm.expect(pm.response.code).to.be.oneOf([200]))",
+                  "pm.collectionVariables.unset('emptyId')"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:28081"
+    },
+    {
+      "key": "currency",
+      "value": "KZT"
+    },
+    {
+      "key": "amount",
+      "value": "0.0001"
+    },
+    {
+      "key": "fund",
+      "value": "50.0000"
+    },
+    {
+      "key": "fromId",
+      "value": ""
+    },
+    {
+      "key": "toId",
+      "value": ""
+    },
+    {
+      "key": "txId",
+      "value": ""
+    },
+    {
+      "key": "noticeId",
+      "value": ""
+    },
+    {
+      "key": "version",
+      "value": ""
+    },
+    {
+      "key": "transferKey",
+      "value": ""
+    },
+    {
+      "key": "depositKey",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (pm.variables.get('baseUrl') !== 'http://localhost:28081') throw Error('Use only the isolated local showcase')"
+        ]
+      }
+    }
+  ]
+}

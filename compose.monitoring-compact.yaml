@@ -1,0 +1,15 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+{
+  "services": {
+    "ledger-2": {
+      "profiles": [
+        "scaling"
+      ]
+    },
+    "prometheus": {
+      "volumes": [
+        "./infrastructure/observability/prometheus-compact.yaml:/etc/prometheus/prometheus.yaml:ro"
+      ]
+    }
+  }
+}

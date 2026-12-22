@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# LOCAL verified-clone cutover only. Original keycloak_db stays intact for rollback.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2@sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406
+    environment:
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/${KEYCLOAK_SECURE_DB_NAME:?Run verified clone laboratory first}

@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: ${USER_DB_URL}
+    username: ${USER_DB_USERNAME}
+    password: ${USER_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 5000
+  flyway:
+    locations: classpath:db/user
+    user: ${USER_MIGRATION_USERNAME:${USER_DB_USERNAME}}
+    password: ${USER_MIGRATION_PASSWORD:${USER_DB_PASSWORD}}
+  kafka:
+    bootstrap-servers: ${USER_KAFKA_BOOTSTRAP_SERVERS}
+    admin:
+      fail-fast: false
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.block.ms: 1000
+        request.timeout.ms: 1000
+        delivery.timeout.ms: 3000
+server:
+  shutdown: graceful
+  port: ${SERVER_PORT:8083}
+management:
+  endpoints.web.exposure.include: health,info,prometheus
+  endpoint.health:
+    probes.enabled: true
+    show-details: never
+    group.readiness.include: readinessState,db
+esep:
+  cors:
+    allowed-origins: ${USER_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+    max-age: 1h
+  security.keycloak:
+    issuer-uri: ${OIDC_ISSUER_URI}
+    jwk-set-uri: ${OIDC_JWK_SET_URI}
+  outbox:
+    topic: ${USER_EVENTS_TOPIC:esep.users.v1}
+    poll-interval: 1s
+    batch-size: 100
+    send-timeout: 2s
+    publisher-enabled: ${USER_OUTBOX_ENABLED:true}
+
+  # Producer payloads never include passwords or access tokens.
+
+logging:
+  structured.format.console: ecs
+  level:
+    org.hibernate.orm.jdbc.error: "OFF"
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: "OFF"
+    org.springframework.kafka.listener: "OFF"
+management.tracing.export.enabled: false
+management.tracing.export.otlp.enabled: false
+management.opentelemetry.enabled: false
+management.logging.export.otlp.enabled: false
+management.otlp.metrics.export.enabled: false
+management.metrics.tags.application: ${spring.application.name}
+management.metrics.distribution.percentiles-histogram.http.server.requests: true
+management.metrics.distribution.slo.http.server.requests: 10ms,25ms,50ms,100ms,250ms,500ms,1s,2s,5s

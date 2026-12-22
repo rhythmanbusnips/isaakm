@@ -1,0 +1,549 @@
+{
+  "run": "20261215T021727Z-4a66560faf9b",
+  "environment": {
+    "architecture": "arm64",
+    "physical_memory_bytes": 8589934592,
+    "host_cpus": 8,
+    "docker_memory_bytes": 4109803520,
+    "docker_cpus": 8,
+    "k6": "k6 v2.3.0 (commit/devel, go1.27.1, darwin/arm64)",
+    "shared_host": true,
+    "platform_base_sha": "8c5aebae364a55cfe4576efde89834406adbe632",
+    "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+    "actor_count": 8,
+    "currency": "KZT",
+    "initial_synthetic_funding": "800.0000",
+    "ledger_instances": 1
+  },
+  "cases": [
+    {
+      "case": "baseline",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 21.664,
+      "committed_transfers": 0,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 3,
+      "durationMs": 20982.791,
+      "transactions_per_second": 0.0,
+      "metrics": {
+        "api_http_status{code:200}": {
+          "count": 19,
+          "rate": 0.9055039436841362
+        },
+        "api_requests": {
+          "count": 19,
+          "rate": 0.9055039436841362
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "count": 9,
+          "rate": 0.4289229206924856
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 10,
+          "rate": 0.47658102299165067
+        },
+        "http_req_duration": {
+          "avg": 101.71078947368422,
+          "min": 54.284,
+          "med": 91.591,
+          "max": 212.808,
+          "p(95)": 159.46139999999994,
+          "p(99)": 202.13868
+        },
+        "http_req_duration{expected_response:true}": {
+          "avg": 101.71078947368422,
+          "min": 54.284,
+          "med": 91.591,
+          "max": 212.808,
+          "p(95)": 159.46139999999994,
+          "p(99)": 202.13868
+        },
+        "http_reqs": {
+          "count": 19,
+          "rate": 0.9055039436841362
+        },
+        "unexpected_responses": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 19
+        }
+      }
+    },
+    {
+      "case": "normal",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 30.843,
+      "committed_transfers": 0,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 4,
+      "durationMs": 30034.996,
+      "transactions_per_second": 0.0,
+      "metrics": {
+        "api_http_status{code:200}": {
+          "count": 380,
+          "rate": 12.65190779449413
+        },
+        "api_requests": {
+          "count": 380,
+          "rate": 12.65190779449413
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "rate": 6.325953897247065,
+          "count": 190
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 190,
+          "rate": 6.325953897247065
+        },
+        "http_req_duration": {
+          "avg": 64.9215763157895,
+          "min": 25.914,
+          "med": 60.042,
+          "max": 307.885,
+          "p(95)": 104.45454999999998,
+          "p(99)": 198.14986999999954
+        },
+        "http_req_duration{expected_response:true}": {
+          "avg": 64.9215763157895,
+          "min": 25.914,
+          "med": 60.042,
+          "max": 307.885,
+          "p(95)": 104.45454999999998,
+          "p(99)": 198.14986999999954
+        },
+        "http_reqs": {
+          "count": 380,
+          "rate": 12.65190779449413
+        },
+        "unexpected_responses": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 380
+        }
+      }
+    },
+    {
+      "case": "analytics",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 32.21,
+      "committed_transfers": 0,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 5,
+      "durationMs": 30086.246,
+      "transactions_per_second": 0.0,
+      "metrics": {
+        "api_http_status{code:200}": {
+          "count": 412,
+          "rate": 13.693965009792182
+        },
+        "api_requests": {
+          "rate": 13.693965009792182,
+          "count": 412
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "count": 206,
+          "rate": 6.846982504896091
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 206,
+          "rate": 6.846982504896091
+        },
+        "http_req_duration": {
+          "avg": 40.95041262135921,
+          "min": 14.815,
+          "med": 37.1165,
+          "max": 144.4,
+          "p(95)": 72.04265,
+          "p(99)": 116.75500999999998
+        },
+        "http_req_duration{expected_response:true}": {
+          "med": 37.1165,
+          "max": 144.4,
+          "p(95)": 72.04265,
+          "p(99)": 116.75500999999998,
+          "avg": 40.95041262135921,
+          "min": 14.815
+        },
+        "http_reqs": {
+          "count": 412,
+          "rate": 13.693965009792182
+        },
+        "unexpected_responses": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 412
+        }
+      }
+    },
+    {
+      "case": "balancing",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 20.981,
+      "committed_transfers": 0,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 3,
+      "durationMs": 20136.988,
+      "transactions_per_second": 0.0,
+      "metrics": {
+        "api_http_status{code:200}": {
+          "count": 264,
+          "rate": 13.11020297573798
+        },
+        "api_requests": {
+          "rate": 13.11020297573798,
+          "count": 264
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "count": 132,
+          "rate": 6.55510148786899
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 132,
+          "rate": 6.55510148786899
+        },
+        "http_req_duration": {
+          "med": 33.75,
+          "max": 661.339,
+          "p(95)": 130.00734999999997,
+          "p(99)": 658.00312,
+          "avg": 52.84978787878784,
+          "min": 12.548
+        },
+        "http_req_duration{expected_response:true}": {
+          "p(99)": 658.00312,
+          "avg": 52.84978787878784,
+          "min": 12.548,
+          "med": 33.75,
+          "max": 661.339,
+          "p(95)": 130.00734999999997
+        },
+        "http_reqs": {
+          "count": 264,
+          "rate": 13.11020297573798
+        },
+        "unexpected_responses": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 264
+        }
+      }
+    },
+    {
+      "case": "transfers",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 33.855,
+      "committed_transfers": 100,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 5,
+      "durationMs": 30197.162,
+      "transactions_per_second": 3.3116,
+      "metrics": {
+        "api_http_status{code:201}": {
+          "count": 100,
+          "rate": 3.3115694779529283
+        },
+        "api_requests": {
+          "count": 100,
+          "rate": 3.3115694779529283
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "count": 50,
+          "rate": 1.6557847389764642
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 50,
+          "rate": 1.6557847389764642
+        },
+        "http_req_duration": {
+          "avg": 202.8331200000001,
+          "min": 31.83,
+          "med": 153.7215,
+          "max": 792.559,
+          "p(95)": 503.19929999999994,
+          "p(99)": 734.1103899999999
+        },
+        "http_req_duration{expected_response:true}": {
+          "avg": 202.8331200000001,
+          "min": 31.83,
+          "med": 153.7215,
+          "max": 792.559,
+          "p(95)": 503.19929999999994,
+          "p(99)": 734.1103899999999
+        },
+        "http_reqs": {
+          "count": 100,
+          "rate": 3.3115694779529283
+        },
+        "unexpected_responses": {
+          "passes": 0,
+          "fails": 100,
+          "rate": 0
+        }
+      }
+    },
+    {
+      "case": "duplicates",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 33.687,
+      "committed_transfers": 36,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 5,
+      "durationMs": 31505.653,
+      "transactions_per_second": 1.1427,
+      "metrics": {
+        "api_http_status{code:200}": {
+          "rate": 3.4279562464552,
+          "count": 108
+        },
+        "api_http_status{code:201}": {
+          "count": 36,
+          "rate": 1.1426520821517332
+        },
+        "api_http_status{code:422}": {
+          "count": 36,
+          "rate": 1.1426520821517332
+        },
+        "api_requests": {
+          "count": 180,
+          "rate": 5.713260410758666
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "count": 90,
+          "rate": 2.856630205379333
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 90,
+          "rate": 2.856630205379333
+        },
+        "http_req_duration": {
+          "p(99)": 695.6321899999999,
+          "avg": 284.4857000000002,
+          "min": 28.919,
+          "med": 284.73199999999997,
+          "max": 818.202,
+          "p(95)": 617.1477499999999
+        },
+        "http_req_duration{expected_response:true}": {
+          "min": 66.111,
+          "med": 310.307,
+          "max": 818.202,
+          "p(95)": 654.3772499999998,
+          "p(99)": 712.9982299999999,
+          "avg": 333.9133611111114
+        },
+        "http_reqs": {
+          "count": 180,
+          "rate": 5.713260410758666
+        },
+        "unexpected_responses": {
+          "fails": 180,
+          "rate": 0,
+          "passes": 0
+        }
+      }
+    },
+    {
+      "case": "stress",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 36.064,
+      "committed_transfers": 0,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 5,
+      "durationMs": 35481.441,
+      "transactions_per_second": 0.0,
+      "metrics": {
+        "api_http_status{code:200}": {
+          "count": 2082,
+          "rate": 58.678563815939725
+        },
+        "api_http_status{code:429}": {
+          "count": 53880,
+          "rate": 1518.5403546603422
+        },
+        "api_requests": {
+          "count": 55962,
+          "rate": 1577.218918476282
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "count": 1041,
+          "rate": 29.339281907969863
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 1041,
+          "rate": 29.339281907969863
+        },
+        "http_req_duration": {
+          "p(95)": 8.196849999999992,
+          "p(99)": 31.553729999999995,
+          "avg": 3.0906625388656415,
+          "min": 0.257,
+          "med": 1.32,
+          "max": 1702.423
+        },
+        "http_req_duration{expected_response:true}": {
+          "p(99)": 256.9790699999997,
+          "avg": 36.207225744476524,
+          "min": 7.155,
+          "med": 20.628999999999998,
+          "max": 1702.423,
+          "p(95)": 84.50859999999996
+        },
+        "http_reqs": {
+          "count": 55962,
+          "rate": 1577.218918476282
+        },
+        "unexpected_responses": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 55962
+        }
+      }
+    },
+    {
+      "case": "spike",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 27.819,
+      "committed_transfers": 0,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 4,
+      "durationMs": 27138.409,
+      "transactions_per_second": 0.0,
+      "metrics": {
+        "api_http_status{code:200}": {
+          "count": 910,
+          "rate": 33.5318109473551
+        },
+        "api_requests": {
+          "rate": 33.5318109473551,
+          "count": 910
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "count": 455,
+          "rate": 16.76590547367755
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 455,
+          "rate": 16.76590547367755
+        },
+        "http_req_duration": {
+          "avg": 52.263640659340666,
+          "min": 6.422,
+          "med": 32.229,
+          "max": 679.789,
+          "p(95)": 158.84005,
+          "p(99)": 352.42386999999997
+        },
+        "http_req_duration{expected_response:true}": {
+          "med": 32.229,
+          "max": 679.789,
+          "p(95)": 158.84005,
+          "p(99)": 352.42386999999997,
+          "avg": 52.263640659340666,
+          "min": 6.422
+        },
+        "http_reqs": {
+          "count": 910,
+          "rate": 33.5318109473551
+        },
+        "unexpected_responses": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 910
+        }
+      }
+    },
+    {
+      "case": "soak",
+      "engine": "host",
+      "load_script_sha256": "52f7187fe43686d6f7f8c7d458c2a20398c355f78633475f1388a1c426962dcf",
+      "exit_code": 0,
+      "elapsed_seconds": 300.938,
+      "committed_transfers": 0,
+      "balance_conservation": "800.0000",
+      "double_entry": "PASS",
+      "actual_kafka_reconciliation": "PASS",
+      "resources_collected": 39,
+      "durationMs": 300087.477,
+      "transactions_per_second": 0.0,
+      "metrics": {
+        "api_http_status{code:200}": {
+          "count": 1022,
+          "rate": 3.405673606299806
+        },
+        "api_requests": {
+          "count": 1022,
+          "rate": 3.405673606299806
+        },
+        "gateway_responses{instance:gateway-1}": {
+          "count": 511,
+          "rate": 1.702836803149903
+        },
+        "gateway_responses{instance:gateway-2}": {
+          "count": 511,
+          "rate": 1.702836803149903
+        },
+        "http_req_duration": {
+          "avg": 85.01895996093758,
+          "min": 9.681,
+          "med": 60.3495,
+          "max": 1892.383,
+          "p(95)": 232.77074999999994,
+          "p(99)": 478.4435899999998
+        },
+        "http_req_duration{expected_response:true}": {
+          "max": 1892.383,
+          "p(95)": 232.77074999999994,
+          "p(99)": 478.4435899999998,
+          "avg": 85.01895996093758,
+          "min": 9.681,
+          "med": 60.3495
+        },
+        "http_reqs": {
+          "count": 1024,
+          "rate": 3.4123383295998058
+        },
+        "oidc_refresh_success": {
+          "count": 2,
+          "rate": 0.006664723299999621
+        },
+        "unexpected_responses": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 1022
+        }
+      }
+    }
+  ]
+}

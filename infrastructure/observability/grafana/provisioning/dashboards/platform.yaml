@@ -1,0 +1,9 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+apiVersion: 1
+providers:
+  - name: ESEP
+    folder: ESEP
+    type: file
+    disableDeletion: true
+    editable: false
+    options: {path: /var/lib/grafana/dashboards}

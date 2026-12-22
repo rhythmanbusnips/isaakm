@@ -1,0 +1,16 @@
+{
+  "before": {
+    "source": "Spring Boot JARs, 5 services and legacy",
+    "packages": 866,
+    "severity": {
+      "MEDIUM": 5
+    },
+    "priority": []
+  },
+  "after": {
+    "source": "Rebuilt Spring Boot service JARs and legacy",
+    "packages": 861,
+    "severity": {},
+    "findings": []
+  }
+}
